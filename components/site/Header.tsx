@@ -6,14 +6,14 @@ import Link from "next/link";
 import { List, X } from "@phosphor-icons/react";
 import { nav } from "@/lib/content";
 
-// Egyszerű, mindig tömör fejléc (a core projekt mintájára). Nincs
-// átlátszóság, cover vagy safe-area trükk: a fejléc top:0, a fölötte lévő
-// státusz/sziget sávot a böngésző az ivory theme-color-ral tölti ki.
+// Mindig tömör ivory fejléc. viewport-fit=cover mellett a felső
+// safe-area padding miatt a háttér a fizikai képernyő tetejéig ér, így a
+// státusz/sziget sáv mögött is ivory van — nem dereng át a hero videó.
 export function Header({ bookingUrl }: { bookingUrl?: string }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-charcoal/10 bg-ivory">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-charcoal/10 bg-ivory pt-[env(safe-area-inset-top)]">
       <div className="mx-auto flex h-[60px] max-w-page items-center justify-between px-6 md:h-[68px] md:px-10">
         <Link href="/" aria-label="The Pilates Hub" className="shrink-0">
           <Image
@@ -65,7 +65,7 @@ export function Header({ bookingUrl }: { bookingUrl?: string }) {
 
       {/* Mobil menü: a fejléc alatt kezdődő, teljes képernyős tömör panel */}
       <div
-        className={`fixed inset-x-0 bottom-0 top-[60px] bg-ivory transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-x-0 bottom-0 top-[calc(env(safe-area-inset-top)+60px)] bg-ivory transition-opacity duration-300 lg:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >

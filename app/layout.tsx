@@ -17,6 +17,15 @@ const sans = Outfit({
   display: "swap",
 });
 
+// viewport-fit=cover: a layout a fizikai képernyő tetejéig ér; a mindig
+// tömör ivory fejléc (a felső safe-area paddinggal) így a státusz/sziget
+// sávot is ivory-val fedi — nem dereng át mögötte a videó.
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover" as const,
+};
+
 export const metadata: Metadata = {
   title: "The Pilates Hub | Butik reformer pilates stúdió Budapesten",
   description:
