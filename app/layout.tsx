@@ -17,15 +17,6 @@ const sans = Outfit({
   display: "swap",
 });
 
-// Nincs viewport-fit=cover: a tartalom a biztonságos területen belül marad,
-// a notch/sziget/státusz sávot a böngésző az ivory háttérrel tölti ki, így
-// ott sosem villan be mozgó tartalom.
-export const viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#FAF7F2",
-};
-
 export const metadata: Metadata = {
   title: "The Pilates Hub | Butik reformer pilates stúdió Budapesten",
   description:
@@ -45,7 +36,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="hu" className={`${serif.variable} ${sans.variable} bg-ivory`}>
-      <body className="grain bg-ivory font-sans font-light text-charcoal antialiased">
+      <body className="grain min-h-screen bg-ivory font-sans font-light text-charcoal antialiased">
         {children}
       </body>
     </html>
