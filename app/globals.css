@@ -45,17 +45,19 @@
 .arch-halo {
   position: relative;
 }
+/* Lágy glória blur-filter nélkül: a radiális gradiens természetesen puha,
+   így görgetéskor nincs újrakompozitálás (a blur() volt a jank-forrás). */
 .arch-halo::before {
   content: "";
   position: absolute;
-  inset: -1.25rem;
-  border-radius: 999px 999px 24px 24px;
+  inset: -2.5rem;
+  border-radius: 50%;
   background: radial-gradient(
-    ellipse 70% 60% at 50% 30%,
-    rgba(201, 160, 136, 0.5),
-    transparent 70%
+    ellipse 60% 55% at 50% 35%,
+    rgba(201, 160, 136, 0.45),
+    rgba(201, 160, 136, 0.18) 40%,
+    transparent 68%
   );
-  filter: blur(28px);
   pointer-events: none;
 }
 .arch-halo::after {
