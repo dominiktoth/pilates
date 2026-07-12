@@ -17,13 +17,12 @@ const sans = Outfit({
   display: "swap",
 });
 
-// viewport-fit=cover: a layout a fizikai képernyő tetejéig ér; a mindig
-// tömör ivory fejléc (a felső safe-area paddinggal) így a státusz/sziget
-// sávot is ivory-val fedi — nem dereng át mögötte a videó.
+// theme-color: iOS Safarin EZ színezi a felső státuszsáv hátterét ivory-ra,
+// így a header fölötti sáv is ivory (nem színtelen / átderengő).
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  viewportFit: "cover" as const,
+  themeColor: "#FAF7F2",
 };
 
 export const metadata: Metadata = {
@@ -46,14 +45,6 @@ export default function RootLayout({
   return (
     <html lang="hu" className={`${serif.variable} ${sans.variable} bg-ivory`}>
       <body className="grain min-h-screen bg-ivory font-sans font-light text-charcoal antialiased">
-        {/* Dedikált tömör ivory sáv a képernyő fizikai tetején (notch/sziget/
-            státusz terület). Inline env() a biztos működésért; a legmagasabb
-            réteg, hogy mögötte SOSE látszódjon a videó vagy más tartalom. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-x-0 top-0 z-[100] bg-ivory"
-          style={{ height: "env(safe-area-inset-top, 0px)" }}
-        />
         {children}
       </body>
     </html>
