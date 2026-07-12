@@ -46,6 +46,14 @@ export default function RootLayout({
   return (
     <html lang="hu" className={`${serif.variable} ${sans.variable} bg-ivory`}>
       <body className="grain min-h-screen bg-ivory font-sans font-light text-charcoal antialiased">
+        {/* Dedikált tömör ivory sáv a képernyő fizikai tetején (notch/sziget/
+            státusz terület). Inline env() a biztos működésért; a legmagasabb
+            réteg, hogy mögötte SOSE látszódjon a videó vagy más tartalom. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-x-0 top-0 z-[100] bg-ivory"
+          style={{ height: "env(safe-area-inset-top, 0px)" }}
+        />
         {children}
       </body>
     </html>
