@@ -36,11 +36,9 @@ export function Header({ bookingUrl }: { bookingUrl?: string }) {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-colors duration-500 ${
-          open
-            ? "bg-ivory"
-            : solid
-              ? "border-b border-charcoal/10 bg-ivory/85 backdrop-blur-md"
-              : "border-b border-transparent"
+          solid || open
+            ? "border-b border-charcoal/10 bg-ivory shadow-[0_1px_20px_rgba(110,96,82,0.08)]"
+            : "border-b border-transparent"
         }`}
       >
         <div className="mx-auto flex h-[68px] max-w-page items-center justify-between px-6 md:px-10">
