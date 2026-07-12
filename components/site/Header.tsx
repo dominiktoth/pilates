@@ -32,7 +32,7 @@ export function Header({ bookingUrl }: { bookingUrl?: string }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${
+      className={`fixed inset-x-0 top-0 z-40 pt-[env(safe-area-inset-top)] transition-colors duration-500 ${
         scrolled
           ? "border-b border-charcoal/10 bg-ivory/80 backdrop-blur-md"
           : "border-b border-transparent"

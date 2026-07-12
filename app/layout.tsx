@@ -17,6 +17,14 @@ const sans = Outfit({
   display: "swap",
 });
 
+// A viewport-fit=cover a notch/status-bar területét is a layout részévé
+// teszi, így a fixed header a valódi képernyő tetejéig ér mobilon.
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover" as const,
+};
+
 export const metadata: Metadata = {
   title: "The Pilates Hub | Butik reformer pilates stúdió Budapesten",
   description:

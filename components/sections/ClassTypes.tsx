@@ -6,8 +6,9 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Cms } from "@/lib/cms";
 import { Reveal } from "@/components/ui/Reveal";
 
-// Óratípus-választó: bal oldalt a névsor, középen a kiválasztott óra
-// teljes leírása, jobbra a képe. Mobilon a névsor görgethető sorrá válik.
+// Óratípus-választó. Desktopon bal oldalt a névsor, jobbra a tapadó
+// részletek-panel. Mobilon függőleges harmonika: minden óra egy sor,
+// tapintásra ott helyben nyílik a leírás és a kép.
 export function ClassTypes({ classTypes }: { classTypes: Cms["classTypes"] }) {
   const [active, setActive] = useState(0);
   const reduce = useReducedMotion();
@@ -39,19 +40,82 @@ export function ClassTypes({ classTypes }: { classTypes: Cms["classTypes"] }) {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-10 md:mt-20 md:grid-cols-12 md:gap-8">
-          {/* Névsor */}
-          <nav className="md:col-span-4" aria-label="Óratípusok">
-            <ul className="no-scrollbar -mx-6 flex gap-1 overflow-x-auto px-6 md:mx-0 md:flex-col md:px-0">
+        {/* Mobil: függőleges harmonika */}
+        <ul className="mt-12 md:hidden">
+          {classTypes.map((item, i) => {
+            const isActive = i === active;
+            return (
+              <li key={item.slug} className="border-t border-charcoal/10 last:border-b">
+                <button
+                  type="button"
+                  onClick={() => setActive(isActive ? -1 : i)}
+                  className="flex w-full items-center justify-between gap-4 py-5 text-left"
+                  aria-expanded={isActive}
+                >
+                  <span
+                    className={`font-serif text-2xl font-light transition-colors ${
+                      isActive ? "italic text-clay" : "text-charcoal"
+                    }`}
+                  >
+                    {item.name}
+                  </span>
+                  <span
+                    className={`shrink-0 text-2xl font-light transition-transform duration-300 ${
+                      isActive ? "rotate-45 text-clay" : "text-charcoal/40"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    +
+                  </span>
+                </button>
+                <AnimatePresence initial={false}>
+                  {isActive && (
+                    <motion.div
+                      className="overflow-hidden"
+                      initial={reduce ? false : { height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={reduce ? undefined : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      <div className="pb-8">
+                        <div className="arch-media relative mb-6 aspect-[3/4] w-full max-w-[300px]">
+                          <Image
+                            src={item.image}
+                            alt={item.name}
+                            fill
+                            className="object-cover"
+                            sizes="80vw"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-night/30 via-transparent to-transparent" />
+                        </div>
+                        <p className="text-sm text-clay">
+                          {item.duration} · {item.level}
+                        </p>
+                        <p className="mt-4 leading-relaxed text-charcoal/75">
+                          {item.description}
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Desktop: névsor + tapadó részletek-panel */}
+        <div className="mt-20 hidden grid-cols-12 gap-8 md:grid">
+          <nav className="col-span-4" aria-label="Óratípusok">
+            <ul className="flex flex-col">
               {classTypes.map((item, i) => (
-                <li key={item.slug} className="shrink-0 md:shrink">
+                <li key={item.slug}>
                   <button
                     type="button"
                     onClick={() => setActive(i)}
-                    className={`w-full whitespace-nowrap rounded-full px-5 py-2.5 text-left font-serif text-lg transition-colors duration-300 md:whitespace-normal md:rounded-none md:border-l-2 md:px-5 md:py-3 md:text-xl ${
+                    className={`w-full border-l-2 px-5 py-3 text-left font-serif text-xl transition-colors duration-300 ${
                       i === active
-                        ? "bg-charcoal text-ivory md:border-clay md:bg-transparent md:italic md:text-clay"
-                        : "text-charcoal/50 hover:text-charcoal md:border-transparent"
+                        ? "border-clay italic text-clay"
+                        : "border-transparent text-charcoal/50 hover:text-charcoal"
                     }`}
                     aria-pressed={i === active}
                   >
@@ -62,13 +126,12 @@ export function ClassTypes({ classTypes }: { classTypes: Cms["classTypes"] }) {
             </ul>
           </nav>
 
-          {/* A kiválasztott óra: szöveg + nagy kép, görgetéskor is szem előtt */}
-          <div className="md:col-span-7 md:col-start-6 md:sticky md:top-28 md:self-start">
-            <div className="flex flex-col gap-10 md:flex-row md:items-start md:gap-10">
+          <div className="col-span-7 col-start-6 self-start md:sticky md:top-28">
+            <div className="flex items-start gap-10">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={c.slug}
-                  className="md:flex-1 md:pt-2"
+                  className="flex-1 pt-2"
                   initial={reduce ? false : { opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={reduce ? undefined : { opacity: 0 }}
@@ -77,7 +140,7 @@ export function ClassTypes({ classTypes }: { classTypes: Cms["classTypes"] }) {
                   <p className="text-sm text-clay">
                     {c.duration} · {c.level}
                   </p>
-                  <h3 className="mt-4 font-serif text-3xl font-light leading-[1.1] text-charcoal md:text-4xl">
+                  <h3 className="mt-4 font-serif text-4xl font-light leading-[1.1] text-charcoal">
                     {c.name}
                   </h3>
                   <p className="mt-6 leading-relaxed text-charcoal/75">
@@ -86,7 +149,7 @@ export function ClassTypes({ classTypes }: { classTypes: Cms["classTypes"] }) {
                 </motion.div>
               </AnimatePresence>
 
-              <div className="arch-media relative mx-auto aspect-[3/4] w-[min(75vw,320px)] shrink-0 md:mx-0 md:w-[44%]">
+              <div className="arch-media relative aspect-[3/4] w-[44%] shrink-0">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={c.slug}
@@ -101,7 +164,7 @@ export function ClassTypes({ classTypes }: { classTypes: Cms["classTypes"] }) {
                       alt={c.name}
                       fill
                       className="object-cover"
-                      sizes="(max-width: 768px) 75vw, 30vw"
+                      sizes="30vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-night/30 via-transparent to-transparent" />
                   </motion.div>
