@@ -17,12 +17,13 @@ const sans = Outfit({
   display: "swap",
 });
 
-// A viewport-fit=cover a notch/status-bar területét is a layout részévé
-// teszi, így a fixed header a valódi képernyő tetejéig ér mobilon.
+// Nincs viewport-fit=cover: a tartalom a biztonságos területen belül marad,
+// a notch/sziget/státusz sávot a böngésző az ivory háttérrel tölti ki, így
+// ott sosem villan be mozgó tartalom.
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  viewportFit: "cover" as const,
+  themeColor: "#FAF7F2",
 };
 
 export const metadata: Metadata = {
@@ -43,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="hu" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="hu" className={`${serif.variable} ${sans.variable} bg-ivory`}>
       <body className="grain bg-ivory font-sans font-light text-charcoal antialiased">
         {children}
       </body>

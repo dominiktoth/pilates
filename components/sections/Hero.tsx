@@ -8,7 +8,12 @@ export function Hero({ hero, bookingUrl }: { hero: Cms["hero"]; bookingUrl?: str
   return (
     <section className="relative flex min-h-[100dvh] items-end overflow-hidden">
       <div className="absolute inset-0">
-        <LoopVideo src={hero.videoSrc} poster={hero.posterImage} priority />
+        <LoopVideo
+          src={hero.videoSrc}
+          mobileSrc="/videos/hero-wide-mobile.mp4"
+          poster={hero.posterImage}
+          priority
+        />
       </div>
       {/* Scrim for text legibility over footage */}
       <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/15 to-night/25" />

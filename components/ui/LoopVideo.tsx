@@ -6,14 +6,17 @@ import { useReducedMotion } from "motion/react";
 
 // Ambient studio footage: silent, looping, decorative. A poszter azonnal
 // megjelenik; a videó csak akkor töltődik le, ha priority (hero), vagy
-// amikor a szekció a nézetbe görget. Reduced motion esetén csak a poszter.
+// amikor a szekció a nézetbe görget. Ha van mobileSrc, kis képernyőn a
+// könnyebb (720p) fájl tölt. Reduced motion esetén csak a poszter.
 export function LoopVideo({
   src,
+  mobileSrc,
   poster,
   className = "",
   priority = false,
 }: {
   src: string;
+  mobileSrc?: string;
   poster: string;
   className?: string;
   priority?: boolean;
@@ -21,6 +24,14 @@ export function LoopVideo({
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const [load, setLoad] = useState(priority);
+  // A választott forrás csak a kliensen dől el (matchMedia), a poszter addig fed.
+  const [chosen, setChosen] = useState(src);
+
+  useEffect(() => {
+    if (mobileSrc && window.matchMedia("(max-width: 768px)").matches) {
+      setChosen(mobileSrc);
+    }
+  }, [mobileSrc]);
 
   useEffect(() => {
     if (load || reduce) return;
@@ -51,6 +62,7 @@ export function LoopVideo({
       />
       {!reduce && load && (
         <video
+          key={chosen}
           className={`absolute inset-0 h-full w-full object-cover ${className}`}
           autoPlay
           muted
@@ -60,7 +72,7 @@ export function LoopVideo({
           poster={poster}
           aria-hidden="true"
         >
-          <source src={src} type="video/mp4" />
+          <source src={chosen} type="video/mp4" />
         </video>
       )}
     </div>
