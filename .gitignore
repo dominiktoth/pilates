@@ -57,3 +57,4 @@ assets-src/
 
 # Runtime image uploads
 /uploads/
+IMG_*.png
