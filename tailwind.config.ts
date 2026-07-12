@@ -14,7 +14,13 @@ const config: Config = {
         taupe: "#A79B87",
         umber: "#6E6052",
         charcoal: "#26221D",
-        night: "#211E19",
+        // Dark cinematic base, warmed to match the studio footage
+        night: "#15100D",
+        coal: "#1D1713",
+        // Blush plaster accent sampled from the studio walls
+        plaster: "#C9A088",
+        // Deeper wall tone for accent text on light surfaces
+        clay: "#8F5A44",
       },
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],

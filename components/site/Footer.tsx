@@ -4,11 +4,15 @@ import type { Cms } from "@/lib/cms";
 
 export function Footer({ footer, contact }: { footer: Cms["footer"]; contact: Cms["contact"] }) {
   return (
-    <footer className="border-t border-charcoal/15">
+    <footer className="relative isolate overflow-hidden border-t border-charcoal/10 bg-sand/60">
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        <div className="glow-plaster absolute left-1/2 top-full h-[80%] w-[90%] -translate-x-1/2 -translate-y-1/3" />
+      </div>
+
       <div className="mx-auto max-w-page px-6 py-20 md:px-10">
         <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4">
-            <p className="font-serif text-2xl">The Pilates Hub</p>
+            <p className="font-serif text-2xl text-charcoal">The Pilates Hub</p>
             <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-charcoal/70">
               {footer.tagline}
             </p>
@@ -19,7 +23,7 @@ export function Footer({ footer, contact }: { footer: Cms["footer"]; contact: Cm
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sm text-charcoal/70 transition-colors hover:text-charcoal"
+                className="text-sm text-charcoal/70 transition-colors hover:text-clay"
               >
                 {item.label}
               </Link>
@@ -30,9 +34,9 @@ export function Footer({ footer, contact }: { footer: Cms["footer"]; contact: Cm
             <form action="#" className="flex flex-col gap-2">
               <label
                 htmlFor="newsletter-email"
-                className="text-xs uppercase tracking-[0.18em] text-umber"
+                className="text-xs uppercase tracking-[0.18em] text-clay"
               >
-                Newsletter
+                Hírlevél
               </label>
               <p className="text-sm leading-relaxed text-charcoal/70">
                 {footer.newsletterNote}
@@ -44,13 +48,13 @@ export function Footer({ footer, contact }: { footer: Cms["footer"]; contact: Cm
                   type="email"
                   required
                   autoComplete="email"
-                  className="w-full border border-charcoal/40 bg-ivory px-4 py-3 text-sm text-charcoal outline-none transition-colors focus:border-charcoal"
+                  className="w-full rounded-l-full border border-charcoal/40 bg-ivory px-5 py-3 text-sm text-charcoal outline-none transition-colors focus:border-clay"
                 />
                 <button
                   type="submit"
-                  className="shrink-0 bg-charcoal px-6 py-3 text-xs uppercase tracking-[0.18em] text-ivory transition-colors hover:bg-umber"
+                  className="shrink-0 rounded-r-full bg-charcoal px-6 py-3 text-xs uppercase tracking-[0.18em] text-ivory transition-colors hover:bg-clay"
                 >
-                  Subscribe
+                  Feliratkozás
                 </button>
               </div>
             </form>
@@ -61,20 +65,13 @@ export function Footer({ footer, contact }: { footer: Cms["footer"]; contact: Cm
           <p>{footer.legal}</p>
           <p>
             {contact.address.join(", ")} ·{" "}
-            <a href={`mailto:${contact.email}`} className="hover:text-charcoal">
+            <a href={`mailto:${contact.email}`} className="hover:text-clay">
               {contact.email}
             </a>
           </p>
         </div>
       </div>
 
-      {/* Closing editorial wordmark */}
-      <p
-        aria-hidden="true"
-        className="select-none overflow-hidden whitespace-nowrap px-2 pb-2 text-center font-serif text-[13.5vw] font-light leading-[0.9] text-charcoal/[0.08]"
-      >
-        The Pilates Hub
-      </p>
     </footer>
   );
 }

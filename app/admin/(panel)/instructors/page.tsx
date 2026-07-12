@@ -1,19 +1,19 @@
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { createInstructor, updateInstructor, deleteInstructor } from "@/app/admin/actions";
-import { PageTitle, Field, TextArea, SaveButton, DangerButton, AddPanel } from "@/components/admin/ui";
+import { PageTitle, Field, TextArea, SaveButton, DangerButton, AddPanel, ImageField } from "@/components/admin/ui";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Instructors | Admin" };
+export const metadata = { title: "Oktatók | Admin" };
 
 function InstructorFields({ p }: { p?: { name: string; focus: string; bio: string; image: string; order: number } }) {
   return (
     <>
-      <Field label="Name" name="name" defaultValue={p?.name} className="md:col-span-2" />
-      <Field label="Focus" name="focus" defaultValue={p?.focus} className="md:col-span-2" />
-      <TextArea label="Bio" name="bio" defaultValue={p?.bio} rows={2} className="md:col-span-4" />
-      <Field label="Image URL" name="image" defaultValue={p?.image} className="md:col-span-3" />
-      <Field label="Order" name="order" type="number" defaultValue={p?.order ?? 0} />
+      <Field label="Név" name="name" defaultValue={p?.name} className="md:col-span-2" />
+      <Field label="Fókusz" name="focus" defaultValue={p?.focus} className="md:col-span-2" />
+      <TextArea label="Bemutatkozás" name="bio" defaultValue={p?.bio} rows={3} className="md:col-span-4" />
+      <ImageField label="Fotó" name="image" defaultValue={p?.image ?? ""} required className="md:col-span-3" />
+      <Field label="Sorrend" name="order" type="number" defaultValue={p?.order ?? 0} />
     </>
   );
 }
@@ -24,15 +24,15 @@ export default async function InstructorsPage() {
   return (
     <div className="flex flex-col gap-12">
       <PageTitle
-        title="The instructors."
-        lede="Portraits appear in the hover index on the homepage. Add as many as the team grows."
+        title="Az oktatók."
+        lede="A portrék a főoldal oktatói szekciójában jelennek meg. Annyi oktatót veszel fel, amennyit szeretnél."
       />
 
-      <AddPanel label="Add an instructor">
+      <AddPanel label="Új oktató">
         <form action={createInstructor} className="grid grid-cols-1 gap-5 md:grid-cols-4">
           <InstructorFields />
           <div className="md:col-span-4">
-            <SaveButton>Add instructor</SaveButton>
+            <SaveButton>Hozzáadás</SaveButton>
           </div>
         </form>
       </AddPanel>
@@ -41,8 +41,8 @@ export default async function InstructorsPage() {
         {instructors.map((p) => (
           <div key={p.id} className="border border-charcoal/10 bg-ivory transition-colors hover:border-charcoal/25">
             <div className="flex gap-6 px-6 pt-6">
-              <div className="relative hidden aspect-[4/5] w-24 shrink-0 overflow-hidden sm:block">
-                <Image src={p.image} alt={p.name} fill className="object-cover" sizes="96px" />
+              <div className="relative hidden aspect-[4/5] w-36 shrink-0 overflow-hidden rounded-lg sm:block">
+                <Image src={p.image} alt={p.name} fill className="object-cover" sizes="144px" />
               </div>
               <form action={updateInstructor} className="grid flex-1 grid-cols-1 items-end gap-5 pb-6 md:grid-cols-4">
                 <input type="hidden" name="id" value={p.id} />

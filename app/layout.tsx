@@ -18,13 +18,13 @@ const sans = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "The Pilates Hub | Boutique Reformer Pilates Studio",
+  title: "The Pilates Hub | Butik reformer pilates stúdió Budapesten",
   description:
-    "A boutique reformer Pilates studio built around precise movement, personal attention and a calm, beautiful space. Classes, membership and a private member library.",
+    "Butik reformer pilates stúdió Budapesten: precíz mozgás, személyes figyelem és egy nyugodt, gyönyörű tér. Órák, események és zárt tagsági videótár.",
   openGraph: {
     title: "The Pilates Hub",
     description:
-      "Boutique reformer Pilates. Precise movement, personal attention, a calm and beautiful space.",
+      "Butik reformer pilates Budapesten. Precíz mozgás, személyes figyelem, nyugodt és gyönyörű tér.",
     type: "website",
   },
 };
@@ -35,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="hu" className={`${serif.variable} ${sans.variable}`}>
       <body className="grain bg-ivory font-sans font-light text-charcoal antialiased">
         {children}
       </body>

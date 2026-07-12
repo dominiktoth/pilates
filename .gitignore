@@ -51,3 +51,9 @@ id_rsa*
 
 # Claude Code local settings
 .claude/
+
+# Generated image sources (webp versions live in public/textures)
+assets-src/
+
+# Runtime image uploads
+/uploads/

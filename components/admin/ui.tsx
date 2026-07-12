@@ -77,7 +77,7 @@ export function TextArea({
   );
 }
 
-export function SaveButton({ children = "Save" }: { children?: React.ReactNode }) {
+export function SaveButton({ children = "Mentés" }: { children?: React.ReactNode }) {
   return (
     <button
       type="submit"
@@ -88,7 +88,7 @@ export function SaveButton({ children = "Save" }: { children?: React.ReactNode }
   );
 }
 
-export function DangerButton({ children = "Delete" }: { children?: React.ReactNode }) {
+export function DangerButton({ children = "Törlés" }: { children?: React.ReactNode }) {
   return (
     <button
       type="submit"
@@ -127,6 +127,47 @@ export function Row({ children }: { children: React.ReactNode }) {
   return (
     <div className="border border-charcoal/10 bg-ivory px-6 py-6 transition-colors hover:border-charcoal/25">
       {children}
+    </div>
+  );
+}
+
+/* eslint-disable @next/next/no-img-element */
+// Képfeltöltő mező: mutatja a jelenlegi képet, és fájlt fogad.
+// A szerver-action a `${name}File` fájlt menti; ha nincs új fájl,
+// a rejtett mezőben őrzött jelenlegi érték marad.
+export function ImageField({
+  label,
+  name,
+  defaultValue = "",
+  required = false,
+  className = "",
+}: {
+  label: string;
+  name: string;
+  defaultValue?: string;
+  required?: boolean;
+  className?: string;
+}) {
+  return (
+    <div className={`flex flex-col gap-2 ${className}`}>
+      <span className="text-[11px] uppercase tracking-[0.18em] text-umber">{label}</span>
+      <div className="flex items-center gap-4">
+        {defaultValue ? (
+          <img
+            src={defaultValue}
+            alt=""
+            className="h-28 w-24 shrink-0 rounded-lg object-cover"
+          />
+        ) : null}
+        <input
+          type="file"
+          name={`${name}File`}
+          accept="image/*"
+          required={required && !defaultValue}
+          className="w-full text-sm text-charcoal/70 file:mr-4 file:cursor-pointer file:border file:border-charcoal/25 file:bg-ivory file:px-4 file:py-2 file:text-[11px] file:uppercase file:tracking-[0.18em] file:text-charcoal hover:file:border-charcoal"
+        />
+      </div>
+      <input type="hidden" name={name} value={defaultValue} />
     </div>
   );
 }

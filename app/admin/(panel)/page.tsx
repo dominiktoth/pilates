@@ -5,34 +5,33 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Admin | The Pilates Hub" };
 
 export default async function AdminHome() {
-  const [sessions, classes, instructors, events, videos, bookings] = await Promise.all([
-    prisma.scheduleSession.count(),
+  const [classes, instructors, events, videos, users, members] = await Promise.all([
     prisma.classType.count(),
     prisma.instructor.count(),
     prisma.studioEvent.count(),
     prisma.memberVideo.count(),
-    prisma.booking.count(),
+    prisma.user.count(),
+    prisma.user.count({ where: { isMember: true } }),
   ]);
 
   const stats = [
-    { label: "Weekly sessions", value: sessions, href: "/admin/schedule" },
-    { label: "Class types", value: classes, href: "/admin/classes" },
-    { label: "Instructors", value: instructors, href: "/admin/instructors" },
-    { label: "Events", value: events, href: "/admin/events" },
-    { label: "Member videos", value: videos, href: "/admin/videos" },
-    { label: "Bookings", value: bookings, href: "/admin" },
+    { label: "Óratípusok", value: classes, href: "/admin/classes" },
+    { label: "Oktatók", value: instructors, href: "/admin/instructors" },
+    { label: "Események", value: events, href: "/admin/events" },
+    { label: "Tagsági videók", value: videos, href: "/admin/videos" },
+    { label: `Regisztrációk (${members} tag)`, value: users, href: "/admin/tagok" },
   ];
 
   return (
     <div>
       <header className="border-b border-charcoal/10 pb-8">
-        <p className="text-[11px] uppercase tracking-[0.18em] text-umber">Overview</p>
+        <p className="text-[11px] uppercase tracking-[0.18em] text-umber">Áttekintés</p>
         <h1 className="mt-3 font-serif text-5xl font-light leading-[1.02]">
-          Good to see you.
+          Örülünk, hogy itt vagy.
         </h1>
         <p className="mt-3 max-w-[60ch] text-sm text-charcoal/60">
-          Everything on the website is editable from here. Changes appear on the
-          site immediately after saving.
+          Az oldal minden tartalma innen szerkeszthető. A módosítások mentés
+          után azonnal megjelennek az oldalon.
         </p>
       </header>
 

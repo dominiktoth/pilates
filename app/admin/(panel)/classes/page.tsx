@@ -1,20 +1,20 @@
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { createClassType, updateClassType, deleteClassType } from "@/app/admin/actions";
-import { PageTitle, Field, TextArea, SaveButton, DangerButton, AddPanel } from "@/components/admin/ui";
+import { PageTitle, Field, TextArea, SaveButton, DangerButton, AddPanel, ImageField } from "@/components/admin/ui";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Classes | Admin" };
+export const metadata = { title: "Óratípusok | Admin" };
 
 function ClassFields({ c }: { c?: { name: string; description: string; duration: string; level: string; image: string; order: number } }) {
   return (
     <>
-      <Field label="Name" name="name" defaultValue={c?.name} className="md:col-span-2" />
-      <Field label="Duration" name="duration" defaultValue={c?.duration} placeholder="55 min" />
-      <Field label="Level" name="level" defaultValue={c?.level} placeholder="Beginner" />
-      <TextArea label="Description" name="description" defaultValue={c?.description} rows={2} className="md:col-span-4" />
-      <Field label="Image URL" name="image" defaultValue={c?.image} className="md:col-span-3" />
-      <Field label="Order" name="order" type="number" defaultValue={c?.order ?? 0} />
+      <Field label="Név" name="name" defaultValue={c?.name} className="md:col-span-2" />
+      <Field label="Hossz" name="duration" defaultValue={c?.duration} placeholder="50 perc" />
+      <Field label="Szint" name="level" defaultValue={c?.level} placeholder="Kezdő" />
+      <TextArea label="Leírás" name="description" defaultValue={c?.description} rows={2} className="md:col-span-4" />
+      <ImageField label="Kép" name="image" defaultValue={c?.image ?? ""} required className="md:col-span-3" />
+      <Field label="Sorrend" name="order" type="number" defaultValue={c?.order ?? 0} />
     </>
   );
 }
@@ -25,15 +25,15 @@ export default async function ClassesPage() {
   return (
     <div className="flex flex-col gap-12">
       <PageTitle
-        title="The classes."
-        lede="New class types scale the gallery on the homepage automatically. Order controls their position."
+        title="Az óratípusok."
+        lede="Ezek jelennek meg a főoldal Óráink szekciójában. A sorrend mező adja a lista sorrendjét."
       />
 
-      <AddPanel label="Add a class type">
+      <AddPanel label="Új óratípus">
         <form action={createClassType} className="grid grid-cols-1 gap-5 md:grid-cols-4">
           <ClassFields />
           <div className="md:col-span-4">
-            <SaveButton>Add class</SaveButton>
+            <SaveButton>Hozzáadás</SaveButton>
           </div>
         </form>
       </AddPanel>

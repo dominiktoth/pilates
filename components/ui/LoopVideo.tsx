@@ -3,9 +3,19 @@
 import Image from "next/image";
 import { useReducedMotion } from "motion/react";
 
-// Renders the cinematic background footage, or a still frame when the
-// visitor prefers reduced motion.
-export function HeroVideo({ src, poster }: { src: string; poster: string }) {
+// Ambient studio footage: silent, looping, decorative. Falls back to the
+// poster frame when the visitor prefers reduced motion.
+export function LoopVideo({
+  src,
+  poster,
+  className = "",
+  priority = false,
+}: {
+  src: string;
+  poster: string;
+  className?: string;
+  priority?: boolean;
+}) {
   const reduce = useReducedMotion();
 
   if (reduce) {
@@ -14,8 +24,8 @@ export function HeroVideo({ src, poster }: { src: string; poster: string }) {
         src={poster}
         alt=""
         fill
-        priority
-        className="object-cover"
+        priority={priority}
+        className={`object-cover ${className}`}
         sizes="100vw"
       />
     );
@@ -23,7 +33,7 @@ export function HeroVideo({ src, poster }: { src: string; poster: string }) {
 
   return (
     <video
-      className="absolute inset-0 h-full w-full object-cover"
+      className={`absolute inset-0 h-full w-full object-cover ${className}`}
       autoPlay
       muted
       loop

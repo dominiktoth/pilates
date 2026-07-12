@@ -1,31 +1,26 @@
 # syntax=docker/dockerfile:1
 
-FROM node:20-slim AS base
-
-# Install dependencies only when needed
-FROM base AS deps
+# ── Build fázis ──────────────────────────────────────────────────
+FROM node:20-slim AS builder
 RUN apt-get update && apt-get install -y --no-install-recommends \
     openssl && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 
-# Install dependencies based on the preferred package manager
 COPY package.json package-lock.json* ./
 RUN npm ci
 
-# Rebuild the source code only when needed
-FROM base AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Generate Prisma Client (dummy DATABASE_URL for build time)
+# Prisma client generálás (build-időben dummy DATABASE_URL elég)
 ENV DATABASE_URL="postgresql://dummy:dummy@localhost:5432/dummy?schema=public"
-
 ENV NEXT_TELEMETRY_DISABLED=1
+# Kis RAM-ú szerveren a V8 alapértelmezett heap-limitje kevés a buildhez;
+# a nagyobb heap a swapból kiszolgálható.
+ENV NODE_OPTIONS="--max-old-space-size=1536"
 RUN sh -c "unset NODE_ENV && npx prisma generate && npm run build"
 
-# Production image, copy all the files and run next
-FROM base AS runner
+# ── Futtató fázis ────────────────────────────────────────────────
+FROM node:20-slim AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
@@ -37,22 +32,24 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 
-# Copy built application
+# A standalone build önhordó (saját minimál node_modules-szal)
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
-# Copy Prisma schema + node_modules (needed for prisma migrate at startup)
+# Migrációhoz és seedhez kellő fájlok
 COPY --from=builder /app/prisma ./prisma
-COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/lib ./lib
 COPY --from=builder /app/package.json ./package.json
 
-# Seed inputs (prisma/seed.ts imports the defaults from lib/)
-COPY --from=builder /app/lib ./lib
+# Csak az induláskor szükséges eszközök (prisma CLI + tsx); a teljes
+# node_modules másolása háromszorosára hizlalná az image-et.
+RUN npm install --no-save prisma@6.19.1 tsx@^4 && npm cache clean --force
 
-# Copy startup script
+# Indító szkript + futásidejű képfeltöltések könyvtára
 COPY --from=builder /app/docker-entrypoint.sh ./
-RUN chmod +x docker-entrypoint.sh
+RUN chmod +x docker-entrypoint.sh && \
+    mkdir -p /app/uploads && chown nextjs:nodejs /app/uploads
 
 USER nextjs
 

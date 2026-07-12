@@ -1,20 +1,20 @@
 import type { Cms } from "@/lib/cms";
-import { HeroVideo } from "@/components/sections/HeroVideo";
+import { LoopVideo } from "@/components/ui/LoopVideo";
 import { HeroIntro } from "@/components/sections/HeroIntro";
 
-export function Hero({ hero }: { hero: Cms["hero"] }) {
+// Full-bleed cinematic hero: the studio's own footage edge to edge,
+// with the copy rising from the scrim at the foot of the frame.
+export function Hero({ hero, bookingUrl }: { hero: Cms["hero"]; bookingUrl?: string }) {
   return (
-    <section className="relative flex min-h-[100dvh] items-end">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="kenburns absolute inset-0">
-          <HeroVideo src={hero.videoSrc} poster={hero.posterImage} />
-        </div>
+    <section className="relative flex min-h-[100dvh] items-end overflow-hidden">
+      <div className="absolute inset-0">
+        <LoopVideo src={hero.videoSrc} poster={hero.posterImage} priority />
       </div>
       {/* Scrim for text legibility over footage */}
-      <div className="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/15 to-charcoal/25" />
+      <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/15 to-night/25" />
 
       <div className="relative mx-auto w-full max-w-page px-6 pb-16 pt-24 md:px-10 md:pb-20">
-        <HeroIntro hero={hero} />
+        <HeroIntro hero={hero} bookingUrl={bookingUrl} />
       </div>
     </section>
   );

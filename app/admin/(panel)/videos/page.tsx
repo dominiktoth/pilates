@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { createMemberVideo, updateMemberVideo, deleteMemberVideo } from "@/app/admin/actions";
-import { PageTitle, Field, SaveButton, DangerButton, AddPanel } from "@/components/admin/ui";
+import { PageTitle, Field, SaveButton, DangerButton, AddPanel, ImageField } from "@/components/admin/ui";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Member videos | Admin" };
+export const metadata = { title: "Tagsági videók | Admin" };
 
 export default async function VideosPage() {
   const videos = await prisma.memberVideo.findMany({ orderBy: { order: "asc" } });
@@ -12,18 +12,19 @@ export default async function VideosPage() {
   return (
     <div className="flex flex-col gap-12">
       <PageTitle
-        title="The member library."
-        lede="These appear in the dark Members Only section. The first video by order is featured large. Video file upload arrives with the member platform; for now each entry holds a cover image."
+        title="A tagsági videótár."
+        lede="Ezek jelennek meg a Tagoknak szekcióban és a tagsági oldalon. A videó linkje lehet Vimeo, nem listázott YouTube vagy közvetlen mp4; amíg üres, a kártya nem kattintható."
       />
 
-      <AddPanel label="Add a video">
+      <AddPanel label="Új videó">
         <form action={createMemberVideo} className="grid grid-cols-1 gap-5 md:grid-cols-4">
-          <Field label="Title" name="title" className="md:col-span-2" />
-          <Field label="Duration" name="duration" placeholder="24 min" />
-          <Field label="Order" name="order" type="number" defaultValue={videos.length} />
-          <Field label="Cover image URL" name="image" className="md:col-span-4" />
+          <Field label="Cím" name="title" className="md:col-span-2" />
+          <Field label="Hossz" name="duration" placeholder="24 perc" />
+          <Field label="Sorrend" name="order" type="number" defaultValue={videos.length} />
+          <ImageField label="Borítókép" name="image" required className="md:col-span-2" />
+          <Field label="Videó URL" name="videoUrl" required={false} placeholder="https://vimeo.com/..." className="md:col-span-2" />
           <div className="md:col-span-4">
-            <SaveButton>Add video</SaveButton>
+            <SaveButton>Hozzáadás</SaveButton>
           </div>
         </form>
       </AddPanel>
@@ -37,10 +38,11 @@ export default async function VideosPage() {
               </div>
               <form action={updateMemberVideo} className="grid flex-1 grid-cols-1 items-end gap-5 pb-6 md:grid-cols-4">
                 <input type="hidden" name="id" value={v.id} />
-                <Field label="Title" name="title" defaultValue={v.title} className="md:col-span-2" />
-                <Field label="Duration" name="duration" defaultValue={v.duration} />
-                <Field label="Order" name="order" type="number" defaultValue={v.order} />
-                <Field label="Cover image URL" name="image" defaultValue={v.image} className="md:col-span-3" />
+                <Field label="Cím" name="title" defaultValue={v.title} className="md:col-span-2" />
+                <Field label="Hossz" name="duration" defaultValue={v.duration} />
+                <Field label="Sorrend" name="order" type="number" defaultValue={v.order} />
+                <ImageField label="Borítókép" name="image" defaultValue={v.image} className="md:col-span-2" />
+                <Field label="Videó URL" name="videoUrl" defaultValue={v.videoUrl} required={false} className="md:col-span-1" />
                 <SaveButton />
               </form>
             </div>

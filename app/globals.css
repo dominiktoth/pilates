@@ -9,7 +9,7 @@
 }
 
 ::selection {
-  background-color: #dcd4c6;
+  background-color: #c9a088;
   color: #26221d;
 }
 
@@ -24,19 +24,60 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Slow cinematic drift on the hero footage */
-@media (prefers-reduced-motion: no-preference) {
-  .kenburns {
-    animation: kenburns 28s ease-in-out infinite alternate;
-  }
-  @keyframes kenburns {
-    from {
-      transform: scale(1);
-    }
-    to {
-      transform: scale(1.08);
-    }
-  }
+/* Warm radial glow fields used as section atmosphere */
+.glow-plaster {
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 50%,
+    rgba(201, 160, 136, 0.22),
+    transparent 70%
+  );
+}
+.glow-candle {
+  background: radial-gradient(
+    ellipse 55% 45% at 50% 60%,
+    rgba(214, 160, 100, 0.18),
+    transparent 70%
+  );
+}
+
+/* Halo arch: the studio's LED-lit alcoves, echoed as a media frame.
+   Wrap around an .arch-media element. */
+.arch-halo {
+  position: relative;
+}
+.arch-halo::before {
+  content: "";
+  position: absolute;
+  inset: -1.25rem;
+  border-radius: 999px 999px 24px 24px;
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 30%,
+    rgba(201, 160, 136, 0.5),
+    transparent 70%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+}
+.arch-halo::after {
+  content: "";
+  position: absolute;
+  inset: -0.75rem;
+  border-radius: 999px 999px 20px 20px;
+  border: 1px solid rgba(143, 90, 68, 0.3);
+  pointer-events: none;
+}
+.arch-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px 999px 16px 16px;
+}
+
+/* Faint oversized arch outlines drawn into section backgrounds */
+.arch-outline {
+  border: 1px solid rgba(143, 90, 68, 0.14);
+  border-bottom: none;
+  border-radius: 999px 999px 0 0;
+  pointer-events: none;
 }
 
 /* The single kinetic marquee */
@@ -47,6 +88,21 @@
   @keyframes marquee {
     to {
       transform: translateX(-50%);
+    }
+  }
+}
+
+/* Slow cinematic drift on large stills */
+@media (prefers-reduced-motion: no-preference) {
+  .kenburns {
+    animation: kenburns 28s ease-in-out infinite alternate;
+  }
+  @keyframes kenburns {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.08);
     }
   }
 }

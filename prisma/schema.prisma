@@ -8,13 +8,19 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  passwordHash String
+  // Tagság: manuálisan vagy a Motibro-importtal (küszöb felett) kapható
+  isMember     Boolean  @default(false)
+  // A Motibro-importokból összegyűlt foglalások száma
+  motibroBookings Int   @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
-  bookings Booking[]
+  bookings     Booking[]
+  eventSignups EventSignup[]
 }
 
 model Booking {
@@ -78,7 +84,24 @@ model StudioEvent {
   description String
   image       String?
   featured    Boolean @default(false)
+  // Csak tagoknak szóló esemény: a főoldalon nem, csak a tagsági oldalon jelenik meg
+  membersOnly Boolean @default(false)
   order       Int     @default(0)
+
+  signups EventSignup[]
+}
+
+// Tagok jelentkezései az eseményekre; az admin Események oldalán látszanak.
+model EventSignup {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  event   StudioEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  eventId String
+  user    User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId  String
+
+  @@unique([eventId, userId])
 }
 
 model MembershipItem {
@@ -93,6 +116,9 @@ model MemberVideo {
   title    String
   duration String
   image    String
+  // A videó linkje (Vimeo, YouTube unlisted vagy közvetlen mp4);
+  // amíg üres, a kártya nem kattintható a tagsági oldalon.
+  videoUrl String @default("")
   order    Int    @default(0)
 }
 

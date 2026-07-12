@@ -7,14 +7,16 @@ import type { Cms } from "@/lib/cms";
 const ease = [0.16, 1, 0.3, 1] as const;
 
 // Masked line-by-line title reveal on load, then subtext and CTAs rise in.
-export function HeroIntro({ hero }: { hero: Cms["hero"] }) {
+export function HeroIntro({ hero, bookingUrl }: { hero: Cms["hero"]; bookingUrl?: string }) {
   const reduce = useReducedMotion();
 
+  // A maszk alul 0.24em helyet ad a betűszáraknak (g, y), a negatív
+  // margó pedig visszahúzza a következő sort, így a sorköz feszes marad.
   const line = (text: React.ReactNode, delay: number) => (
-    <span className="block overflow-hidden pb-[0.08em]">
+    <span className="-mb-[0.24em] block overflow-hidden pb-[0.24em]">
       <motion.span
         className="block"
-        initial={reduce ? false : { y: "112%" }}
+        initial={reduce ? false : { y: "118%" }}
         animate={{ y: 0 }}
         transition={{ duration: 1.2, delay, ease }}
       >
@@ -25,10 +27,10 @@ export function HeroIntro({ hero }: { hero: Cms["hero"] }) {
 
   return (
     <div className="w-full">
-      <h1 className="font-serif text-[clamp(4rem,13vw,12.5rem)] font-light leading-[0.95] text-ivory">
+      <h1 className="font-serif text-[clamp(4rem,13vw,12.5rem)] font-light leading-[0.9] text-ivory">
         {line(hero.headline, 0.2)}
         {line(
-          <em className="italic leading-[1.1]">{hero.headlineItalic}</em>,
+          <em className="italic text-plaster">{hero.headlineItalic}</em>,
           0.38
         )}
       </h1>
@@ -47,7 +49,7 @@ export function HeroIntro({ hero }: { hero: Cms["hero"] }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1.05, ease }}
         >
-          <Button href={hero.primaryCta.href} variant="primaryOnDark">
+          <Button href={bookingUrl || "/#kapcsolat"} variant="primaryOnDark" external={!!bookingUrl}>
             {hero.primaryCta.label}
           </Button>
           <Button href={hero.secondaryCta.href} variant="outlineOnDark">

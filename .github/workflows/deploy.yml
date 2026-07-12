@@ -1,0 +1,63 @@
+name: Build és deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # A build a GitHub futóján történik, a gyenge szerveren soha
+      - name: Docker image build
+        run: docker build -t pilateshub:latest .
+
+      - name: Image tömörítése
+        run: docker save pilateshub:latest | gzip > pilateshub.tar.gz
+
+      - name: SSH kulcs beállítása
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SERVER_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "${{ secrets.SERVER_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Image és konfiguráció felmásolása
+        run: |
+          scp -i ~/.ssh/deploy_key pilateshub.tar.gz root@${{ secrets.SERVER_HOST }}:/tmp/
+          scp -i ~/.ssh/deploy_key docker-compose.yml root@${{ secrets.SERVER_HOST }}:/opt/pilateshub/
+
+      - name: Élesítés a szerveren
+        run: |
+          ssh -i ~/.ssh/deploy_key root@${{ secrets.SERVER_HOST }} '
+            set -e
+            echo "Image betöltése..."
+            gunzip -c /tmp/pilateshub.tar.gz | docker load
+            rm /tmp/pilateshub.tar.gz
+            cd /opt/pilateshub
+            echo "Adatbázis-mentés..."
+            mkdir -p ~/backups
+            docker exec pilateshub-postgres pg_dump -U pilateshub_user pilateshub_db | gzip > ~/backups/pilateshub_$(date +%Y%m%d_%H%M%S).sql.gz || true
+            ls -t ~/backups/pilateshub_*.sql.gz 2>/dev/null | tail -n +11 | xargs rm -f || true
+            echo "Konténer újraindítása..."
+            docker compose up -d --no-build --no-deps app
+            echo "Health check..."
+            for i in $(seq 1 30); do
+              if curl -sf http://localhost/api/health > /dev/null 2>&1; then echo "OK"; exit 0; fi
+              sleep 2
+            done
+            echo "Az app nem allt fel!"; docker logs pilateshub-app --tail 30; exit 1
+          '
+
+      - name: Régi image-ek takarítása a szerveren
+        if: success()
+        run: |
+          ssh -i ~/.ssh/deploy_key root@${{ secrets.SERVER_HOST }} 'docker image prune -f > /dev/null 2>&1 || true'

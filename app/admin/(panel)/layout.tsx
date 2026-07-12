@@ -2,26 +2,24 @@ import Link from "next/link";
 import { logout } from "@/app/admin/actions";
 
 const items = [
-  { href: "/admin", label: "Overview" },
-  { href: "/admin/settings", label: "Hero & Copy" },
-  { href: "/admin/schedule", label: "Schedule" },
-  { href: "/admin/classes", label: "Classes" },
-  { href: "/admin/instructors", label: "Instructors" },
-  { href: "/admin/events", label: "Events" },
-  { href: "/admin/membership", label: "Membership" },
-  { href: "/admin/videos", label: "Member Videos" },
-  { href: "/admin/testimonials", label: "Testimonials" },
-  { href: "/admin/faq", label: "FAQ" },
+  { href: "/admin", label: "Áttekintés" },
+  { href: "/admin/settings", label: "Főoldal" },
+  { href: "/admin/classes", label: "Óratípusok" },
+  { href: "/admin/instructors", label: "Oktatók" },
+  { href: "/admin/events", label: "Események" },
+  { href: "/admin/videos", label: "Tagsági videók" },
+  { href: "/admin/tagok", label: "Regisztrációk" },
+  { href: "/admin/faq", label: "GYIK" },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-[100dvh]">
+    <div className="flex min-h-[100dvh] bg-ivory font-sans text-charcoal">
       <aside className="sticky top-0 flex h-[100dvh] w-64 shrink-0 flex-col border-r border-charcoal/10 bg-sand/60 px-8 py-10">
         <Link href="/admin" className="font-serif text-2xl font-light leading-tight">
           The Pilates Hub
         </Link>
-        <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-umber">Studio admin</p>
+        <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-umber">Stúdió admin</p>
 
         <nav className="mt-12 flex flex-col gap-1" aria-label="Admin">
           {items.map((item) => (
@@ -40,14 +38,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             href="/"
             className="text-sm text-charcoal/60 underline decoration-taupe underline-offset-4 hover:text-charcoal"
           >
-            View site
+            Oldal megtekintése
           </Link>
           <form action={logout}>
             <button
               type="submit"
               className="text-[11px] uppercase tracking-[0.18em] text-charcoal/50 transition-colors hover:text-charcoal"
             >
-              Sign out
+              Kijelentkezés
             </button>
           </form>
         </div>

@@ -2,15 +2,11 @@ import { PrismaClient } from "@prisma/client";
 import {
   hero,
   about,
-  whyUs,
   classTypes,
   instructors,
   schedule,
   events,
-  membership,
   membersOnly,
-  booking,
-  testimonials,
   faqs,
   contact,
   footer,
@@ -19,27 +15,18 @@ import {
 
 const prisma = new PrismaClient();
 
-// Idempotent: only fills tables that are still empty, so re-running
-// never overwrites CMS edits.
+// Idempotens: csak az üres táblákat tölti fel, így az újrafuttatás
+// sosem írja felül a CMS-ben végzett módosításokat.
 async function main() {
   const settings: Record<string, unknown> = {
     hero,
     about,
-    whyUs,
-    membership: {
-      eyebrow: membership.eyebrow,
-      headline: membership.headline,
-      priceNote: membership.priceNote,
-      price: membership.price,
-      cta: membership.cta,
-    },
     membersOnly: {
       eyebrow: membersOnly.eyebrow,
       headline: membersOnly.headline,
       body: membersOnly.body,
       cta: membersOnly.cta,
     },
-    booking,
     contact,
     footer,
     mantra,
@@ -85,21 +72,9 @@ async function main() {
     });
   }
 
-  if ((await prisma.membershipItem.count()) === 0) {
-    await prisma.membershipItem.createMany({
-      data: membership.includes.map((m, order) => ({ ...m, order })),
-    });
-  }
-
   if ((await prisma.memberVideo.count()) === 0) {
     await prisma.memberVideo.createMany({
       data: membersOnly.videos.map((v, order) => ({ ...v, order })),
-    });
-  }
-
-  if ((await prisma.testimonial.count()) === 0) {
-    await prisma.testimonial.createMany({
-      data: testimonials.map((t, order) => ({ ...t, order })),
     });
   }
 
@@ -109,7 +84,7 @@ async function main() {
     });
   }
 
-  console.log("Seed complete.");
+  console.log("Seed kész.");
 }
 
 main()

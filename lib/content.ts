@@ -1,6 +1,6 @@
-// All page content lives here in CMS-shaped structures.
-// Later this module is replaced by Prisma queries / a CMS client
-// without touching any component markup.
+// Minden oldalszöveg itt él CMS-formájú struktúrákban.
+// Az adatbázis (Prisma) felülírja ezeket; üres adatbázisnál
+// ezek a magyar alapértékek jelennek meg.
 
 export type ClassType = {
   slug: string;
@@ -33,24 +33,20 @@ export type ScheduleDay = {
 
 export type StudioEvent = {
   slug: string;
-  kind: "Workshop" | "Special event" | "Community session";
+  kind: string;
   date: string;
   title: string;
   description: string;
   image?: string;
   featured?: boolean;
+  membersOnly?: boolean;
 };
 
 export type MemberVideo = {
   title: string;
   duration: string;
   image: string;
-};
-
-export type Testimonial = {
-  quote: string;
-  name: string;
-  detail: string;
+  videoUrl?: string;
 };
 
 export type Faq = {
@@ -59,321 +55,321 @@ export type Faq = {
 };
 
 export const nav = [
-  { label: "Classes", href: "#classes" },
-  { label: "Schedule", href: "#schedule" },
-  { label: "Membership", href: "#membership" },
-  { label: "Instructors", href: "#instructors" },
-  { label: "Contact", href: "#contact" },
+  { label: "Órák", href: "/#orak" },
+  { label: "Oktatók", href: "/#oktatok" },
+  { label: "Események", href: "/#esemenyek" },
+  { label: "Kapcsolat", href: "/#kapcsolat" },
 ];
 
 export const hero = {
-  headline: "Movement,",
-  headlineItalic: "refined.",
+  headline: "A mozgás",
+  headlineItalic: "művészete.",
   subtext:
-    "Reformer Pilates in an intimate boutique studio, guided by instructors who know your name.",
-  primaryCta: { label: "Book a Class", href: "#booking" },
-  secondaryCta: { label: "Explore Membership", href: "#membership" },
-  // Stock footage (Mixkit free license, 10.7s loop, 720p); swap for real
-  // studio film when available, same path.
-  videoSrc: "/videos/hero.mp4",
-  posterImage: "https://images.unsplash.com/photo-1747238415033-b74eec07eb59?q=80&w=2000&auto=format&fit=crop",
+    "Prémium reformer pilates Budapest szívében: kis csoportos órák, valódi figyelem, és egy tér, ahová jó visszatérni.",
+  primaryCta: { label: "Órafoglalás", href: "/#kapcsolat" },
+  secondaryCta: { label: "Óráink", href: "/#orak" },
+  // Valódi stúdiófelvétel: áttűnésekkel vágott montázs a márkafotózásból.
+  videoSrc: "/videos/hero-wide.mp4",
+  posterImage: "/stills/poster-hero-wide.jpg",
 };
 
 export const about = {
-  headline: "A studio built around attention.",
+  headline: "Egy stúdió, ahol tényleg figyelnek rád.",
   paragraphs: [
-    "The Pilates Hub is a small reformer studio with a simple conviction: movement improves when someone is truly watching. Classes stay small, corrections stay personal, and progress is measured in how you feel, not how loud the room is.",
-    "The space itself is part of the method. Natural light, quiet materials and carefully maintained reformers create a room you want to return to, week after week.",
+    "A The Pilates Hub egy kis reformer stúdió, egyetlen meggyőződéssel: a mozgás akkor fejlődik, ha valaki valóban figyel. Az óráink kis létszámúak, a korrekciók személyesek, és a haladást abban mérjük, ahogyan érzed magad.",
+    "Maga a tér is a módszer része. A boltíves, meleg fényű termek, a csendes anyagok és a gondosan karbantartott reformerek olyan helyet adnak, ahová hétről hétre visszavágysz.",
   ],
-  image: "https://images.unsplash.com/photo-1717500252709-05a73fc4f1da?q=80&w=1400&auto=format&fit=crop",
-  imageAlt: "The studio interior with reformer machines in natural light",
-  detailImage: "https://images.unsplash.com/photo-1747237602396-20cb5331ee7b?q=80&w=900&auto=format&fit=crop",
-  detailImageAlt: "Close detail of a reformer exercise",
-};
-
-export const whyUs = {
-  headline: "Why people stay.",
-  reasons: [
-    {
-      title: "Small classes, real corrections",
-      body: "Never more than eight people on the reformers. Your instructor sees every rep and adjusts your form in the moment.",
-    },
-    {
-      title: "Instructors who study the craft",
-      body: "Our team trains continuously, from classical repertoire to prenatal specialisation. You feel the difference in the first class.",
-    },
-    {
-      title: "A calm room in a loud city",
-      body: "No mirrors-and-neon gym floor. The studio is designed to lower your pulse before the work raises it.",
-    },
-  ],
+  image: "/stills/about-main.jpg",
+  imageAlt: "Vendégek edzenek reformereken a stúdió boltíves terme alatt",
+  detailImage: "/stills/about-detail.jpg",
+  detailImageAlt: "Oktató állítja a reformer rugóit",
 };
 
 export const classTypes: ClassType[] = [
   {
-    slug: "reformer-foundations",
-    name: "Reformer Foundations",
-    description: "Learn the machine, the breath and the principles at a deliberate pace.",
-    duration: "55 min",
-    level: "Beginner",
-    image: "https://images.unsplash.com/photo-1747239685045-fcbcf98985db?q=80&w=1000&auto=format&fit=crop",
+    slug: "kezdo-reformer-pilates",
+    name: "Kezdő Reformer Pilates",
+    description:
+      "Azoknak szól, akik most ismerkednek a reformer géppel. Az alapgyakorlatokon keresztül megismerheted a gép működését, miközben a helyes testtartásra, a pontos kivitelezésre és a tudatos mozgásra helyezzük a hangsúlyt. Kiseszközök nélkül zajlik, így magabiztos alapot ad a további fejlődéshez.",
+    duration: "50 perc",
+    level: "Kezdő",
+    image: "/stills/class-foundations.jpg",
   },
   {
-    slug: "dynamic-reformer",
-    name: "Dynamic Reformer",
-    description: "A flowing, strength-focused sequence for practiced movers.",
-    duration: "55 min",
-    level: "Intermediate",
-    image: "https://images.unsplash.com/photo-1747239891485-0f98c4ee9c76?q=80&w=1000&auto=format&fit=crop",
+    slug: "all-levels-reformer-pilates",
+    name: "All Levels Reformer Pilates",
+    description:
+      "Azoknak ajánlott, akik már rendelkeznek reformer pilates alapismeretekkel. A gyakorlatok egyszerűen módosíthatók, így mindenki a saját edzettségi szintjének megfelelő kihívással dolgozhat. A kiseszközökkel a feladatok könnyíthetők vagy nehezíthetők, a hangsúly végig a helyes kivitelezésen marad.",
+    duration: "50 perc",
+    level: "Minden szint",
+    image: "/stills/class-dynamic.jpg",
   },
   {
-    slug: "prenatal-postnatal",
-    name: "Prenatal & Postnatal",
-    description: "Safe, specific strength work for pregnancy and recovery.",
-    duration: "50 min",
-    level: "All levels",
-    image: "https://images.unsplash.com/photo-1697060739671-586c21fa5e30?q=80&w=1000&auto=format&fit=crop",
+    slug: "upper-sculpt",
+    name: "Upper Sculpt",
+    description:
+      "A felsőtest erősítésére helyezi a hangsúlyt, kiemelt figyelemmel a törzsizmokra, a hátra és a karokra. A reformer és a kiseszközök segítségével célzott, mégis ízületkímélő gyakorlatokkal dolgozunk, amelyek javítják a testtartást, növelik az erőt és formálják a felsőtestet.",
+    duration: "50 perc",
+    level: "Minden szint",
+    image: "/stills/video-straps.jpg",
   },
   {
-    slug: "private-coaching",
-    name: "Private Coaching",
-    description: "One instructor, one reformer, a plan written for your body.",
-    duration: "60 min",
-    level: "Personalised",
-    image: "https://images.unsplash.com/photo-1717500251741-cdbc93342d5a?q=80&w=1000&auto=format&fit=crop",
+    slug: "kozephalado-reformer-pilates",
+    name: "Középhaladó Reformer Pilates",
+    description:
+      "Azoknak ajánlott, akik már magabiztosan használják a reformer gépet és ismerik az alapgyakorlatokat. A teljes testes edzés során összetettebb feladatokkal és nagyobb kihívást jelentő gyakorlatsorokkal dolgozunk, kiemelt figyelemmel a pontos kivitelezésre és a helyes technikára.",
+    duration: "50 perc",
+    level: "Középhaladó",
+    image: "/stills/about-duo.jpg",
+  },
+  {
+    slug: "halado-reformer-pilates",
+    name: "Haladó Reformer Pilates",
+    description:
+      "Azoknak ajánlott, akik rutinosan használják a reformer gépet. Összetett, dinamikus gyakorlatsorokkal dolgozunk, amelyek nagyfokú testtudatot, precíz kivitelezést és stabilitást igényelnek. Gyakran álló helyzetben, a gépen végezzük a gyakorlatokat, így az egyensúly és a koordináció is kiemelt szerepet kap.",
+    duration: "50 perc",
+    level: "Haladó",
+    image: "/stills/class-private.jpg",
+  },
+  {
+    slug: "full-body-burn",
+    name: "Full Body Burn",
+    description:
+      "Dinamikus, teljes testes reformer óra, amely a pilates alapelveit intenzívebb, folyamatos mozgással ötvözi. Emeli a pulzust, fejleszti az állóképességet és hatékonyan átmozgatja az egész testet. A gyakorlatok minden szinthez igazíthatók, így a lendületesebb edzésre vágyóknak is ajánljuk.",
+    duration: "50 perc",
+    level: "Minden szint",
+    image: "/stills/poster-booking-loop.jpg",
+  },
+  {
+    slug: "glutes-core-reformer",
+    name: "Glutes + Core Reformer",
+    description:
+      "A farizmok és a törzsizmok célzott erősítésére fókuszál. A reformer és a kiseszközök segítségével hatékony, mégis ízületkímélő gyakorlatokkal dolgozunk, amelyek fejlesztik a stabilitást, az erőt és formálják az alsótestet. A gyakorlatok egyéni tudásszinthez igazíthatók.",
+    duration: "50 perc",
+    level: "Minden szint",
+    image: "/stills/about-main.jpg",
+  },
+  {
+    slug: "candlelight-reformer",
+    name: "Candlelight Reformer",
+    description:
+      "Teljes testes reformer óra, amelyet meghitt, gyertyafényes hangulat tesz igazán különlegessé. A kontrollált mozgás és a tudatos légzés segít lelassulni, miközben erősíted és átmozgatod az egész tested. Minden szint számára ajánlott.",
+    duration: "50 perc",
+    level: "Minden szint",
+    image: "/stills/video-candle.jpg",
+  },
+  {
+    slug: "all-levels-mat-pilates",
+    name: "All Levels Mat Pilates",
+    description:
+      "Minden szint számára ajánlott, kezdőknek és gyakorlottabbaknak egyaránt. A talajon végzett gyakorlatok során kiseszközöket is használunk, hogy változatosabb legyen az edzés, és a feladatok könnyíthetők vagy nehezíthetők legyenek. A teljes test átmozgatására, az erő és a testtudat fejlesztésére fókuszál.",
+    duration: "50 perc",
+    level: "Minden szint",
+    image: "/stills/instructor-2.jpg",
+  },
+  {
+    slug: "glutes-core-mat-pilates",
+    name: "Glutes + Core Mat Pilates",
+    description:
+      "A farizmok és a mély törzsizmok erősítésére fókuszál. A célzott gyakorlatsorok javítják a stabilitást, a testtartást és az izomerőt, miközben formálják az alsótestet. A kiseszközök változatossá teszik az edzést, a gyakorlatok minden szinthez igazíthatók.",
+    duration: "50 perc",
+    level: "Minden szint",
+    image: "/stills/video-floor.jpg",
+  },
+  {
+    slug: "kismama-reformer-pilates",
+    name: "Kismama Reformer Pilates",
+    description:
+      "A várandósság alatti biztonságos mozgás támogatására alakítottuk ki: az alsótest, a hát és a karok erősítésére fókuszál, nyugodt tempóban, kiemelt figyelemmel a helyes technikára és a komfortérzetre. Az első trimeszterben nem ajánlott; a további trimeszterekben kizárólag orvosi engedéllyel vehető igénybe.",
+    duration: "50 perc",
+    level: "Kismama",
+    image: "/stills/class-prenatal.jpg",
   },
 ];
 
 export const instructors: Instructor[] = [
   {
-    slug: "reka-szabo",
-    name: "Réka Szabó",
-    focus: "Classical reformer, founder",
-    bio: "Trained in classical Pilates in London, Réka opened the studio to teach the way she was taught: precisely and personally.",
-    image: "https://images.unsplash.com/photo-1713201435382-bb915a39be16?q=80&w=1200&auto=format&fit=crop",
+    slug: "dori",
+    name: "Dóri",
+    focus: "Fitness instruktor, reformer pilates oktató",
+    bio: "A pilatesben találtam meg azt a mozgásformát, amely egyszerre erősít, fejleszt és feltölt, testileg és lelkileg is. Az óráimon a core és a farizom erősítésén van a hangsúly, a helyes kivitelezéssel és a tudatos fejlődéssel. Olyan közösséget szeretnék, ahová jó tartozni, ahol mindenki önmaga lehet, és örömmel tér vissza.",
+    image: "/stills/instructor-dori.webp",
   },
   {
-    slug: "lilla-nagy",
-    name: "Lilla Nagy",
-    focus: "Dynamic reformer, athletic conditioning",
-    bio: "A former dancer, Lilla builds flowing sequences that make strength feel like choreography.",
-    image: "https://images.unsplash.com/photo-1552196563-55cd4e45efb3?q=80&w=1200&auto=format&fit=crop",
+    slug: "bogi",
+    name: "Bogi",
+    focus: "STOTT pilates oktató, öt nyelven",
+    bio: "Az óráimon a precizitás, a helyes kivitelezés és a jó hangulat kéz a kézben járnak. Egy dolgot megígérhetek: addig nem engedlek le a reformerről, amíg nem érzed, hogy kihoztad magadból a legtöbbet. Magyar mellett angol, spanyol, olasz és portugál nyelven is tartok órákat.",
+    image: "/stills/instructor-bogi.webp",
   },
   {
-    slug: "eszter-horvath",
-    name: "Eszter Horváth",
-    focus: "Prenatal & postnatal specialist",
-    bio: "Eszter has guided hundreds of women through pregnancy and recovery with patience and exact technique.",
-    image: "https://images.unsplash.com/photo-1579454566790-f9e5697ddf36?q=80&w=1200&auto=format&fit=crop",
+    slug: "szonja",
+    name: "Szonja",
+    focus: "Talaj- és reformer pilates",
+    bio: "Táncos, küzdősportos és korcsolyás múlt után három éve találtam rá a reformer pilatesre, előbb vendégként, majd oktatóként. Az óráimon a teljes testet átmozgatjuk, különös hangsúllyal a törzsizmokra és a tartásra. Célom, hogy mindenki a saját szintjén fejlődjön, jó hangulatban.",
+    image: "/stills/instructor-szonja.webp",
+  },
+  {
+    slug: "laura",
+    name: "Laura",
+    focus: "Reformer pilates, mobilitás és erő",
+    bio: "Több mint három éve oktatok reformer pilatest, versenyszerű akrobatikus sportmúlttal. Az óráim intenzívek, az izomláz szinte garantált, de minden gyakorlatot kontrolláltan és biztonságosan végzünk. A mobilitás és a nyújtás nálam ugyanolyan fontos, mint az erősítés.",
+    image: "/stills/instructor-laura.webp",
   },
 ];
 
 export const schedule: ScheduleDay[] = [
   {
-    day: "Monday",
+    day: "Hétfő",
     sessions: [
-      { time: "07:30", className: "Reformer Foundations", instructor: "Réka", spots: 3 },
-      { time: "12:15", className: "Dynamic Reformer", instructor: "Lilla", spots: 5 },
-      { time: "18:00", className: "Dynamic Reformer", instructor: "Lilla", spots: 2 },
+      { time: "07:30", className: "Reformer Alapok", instructor: "Bogi", spots: 3 },
+      { time: "12:15", className: "Dinamikus Reformer", instructor: "Laura", spots: 5 },
+      { time: "18:00", className: "Dinamikus Reformer", instructor: "Dóri", spots: 2 },
     ],
   },
   {
-    day: "Tuesday",
+    day: "Kedd",
     sessions: [
-      { time: "08:00", className: "Prenatal & Postnatal", instructor: "Eszter", spots: 4 },
-      { time: "17:30", className: "Reformer Foundations", instructor: "Réka", spots: 6 },
-      { time: "19:00", className: "Dynamic Reformer", instructor: "Lilla", spots: 1 },
+      { time: "08:00", className: "Talaj Pilates", instructor: "Szonja", spots: 4 },
+      { time: "17:30", className: "Reformer Alapok", instructor: "Bogi", spots: 6 },
+      { time: "19:00", className: "Dinamikus Reformer", instructor: "Laura", spots: 1 },
     ],
   },
   {
-    day: "Wednesday",
+    day: "Szerda",
     sessions: [
-      { time: "07:30", className: "Dynamic Reformer", instructor: "Lilla", spots: 4 },
-      { time: "12:15", className: "Reformer Foundations", instructor: "Réka", spots: 7 },
-      { time: "18:00", className: "Prenatal & Postnatal", instructor: "Eszter", spots: 3 },
+      { time: "07:30", className: "Dinamikus Reformer", instructor: "Dóri", spots: 4 },
+      { time: "12:15", className: "Reformer Alapok", instructor: "Szonja", spots: 7 },
+      { time: "18:00", className: "Talaj Pilates", instructor: "Szonja", spots: 3 },
     ],
   },
   {
-    day: "Thursday",
+    day: "Csütörtök",
     sessions: [
-      { time: "08:00", className: "Reformer Foundations", instructor: "Réka", spots: 5 },
-      { time: "17:30", className: "Dynamic Reformer", instructor: "Lilla", spots: 2 },
+      { time: "08:00", className: "Reformer Alapok", instructor: "Bogi", spots: 5 },
+      { time: "17:30", className: "Dinamikus Reformer", instructor: "Laura", spots: 2 },
     ],
   },
   {
-    day: "Friday",
+    day: "Péntek",
     sessions: [
-      { time: "07:30", className: "Dynamic Reformer", instructor: "Lilla", spots: 6 },
-      { time: "12:15", className: "Prenatal & Postnatal", instructor: "Eszter", spots: 4 },
-      { time: "16:30", className: "Reformer Foundations", instructor: "Réka", spots: 8 },
+      { time: "07:30", className: "Dinamikus Reformer", instructor: "Dóri", spots: 6 },
+      { time: "12:15", className: "Talaj Pilates", instructor: "Szonja", spots: 4 },
+      { time: "16:30", className: "Reformer Alapok", instructor: "Bogi", spots: 8 },
     ],
   },
   {
-    day: "Saturday",
+    day: "Szombat",
     sessions: [
-      { time: "09:00", className: "Dynamic Reformer", instructor: "Lilla", spots: 3 },
-      { time: "10:30", className: "Reformer Foundations", instructor: "Réka", spots: 5 },
+      { time: "09:00", className: "Dinamikus Reformer", instructor: "Laura", spots: 3 },
+      { time: "10:30", className: "Reformer Alapok", instructor: "Szonja", spots: 5 },
     ],
   },
 ];
 
 export const events: StudioEvent[] = [
   {
-    slug: "spine-mobility-workshop",
+    slug: "gerinc-mobilitas-workshop",
     kind: "Workshop",
-    date: "26 July 2026",
-    title: "The Articulate Spine",
+    date: "2026. július 26.",
+    title: "A mozgékony gerinc",
     description:
-      "A three-hour deep dive into spinal mobility on the reformer, led by Réka. Twelve places, tea afterwards.",
-    image: "https://images.unsplash.com/photo-1747240549807-fc3962949818?q=80&w=2000&auto=format&fit=crop",
+      "Háromórás elmélyülés a gerinc mobilitásában a reformeren, Laura vezetésével. Tizenkét hely, utána tea.",
+    image: "/stills/event-candlelight.jpg",
     featured: true,
   },
   {
-    slug: "summer-evening-session",
-    kind: "Community session",
-    date: "8 August 2026",
-    title: "Open Evening for New Faces",
-    description: "A relaxed introduction to the studio for friends of members. Free, registration required.",
+    slug: "nyilt-este",
+    kind: "Közösségi alkalom",
+    date: "2026. augusztus 8.",
+    title: "Nyílt este új arcoknak",
+    description:
+      "Laza ismerkedés a stúdióval a vendégeink barátai számára. Ingyenes, regisztrációhoz kötött.",
   },
   {
-    slug: "postnatal-circle",
-    kind: "Special event",
-    date: "22 August 2026",
-    title: "Postnatal Strength Circle",
-    description: "A guided session and honest conversation for new mothers, hosted by Eszter.",
+    slug: "gyertyafenyes-flow",
+    kind: "Tagoknak",
+    date: "2026. augusztus 22.",
+    title: "Gyertyafényes esti flow",
+    description:
+      "Zárt, gyertyafényes esti óra kizárólag tagjainknak, a nap végi lecsendesedésre.",
+    membersOnly: true,
   },
 ];
-
-export const membership = {
-  eyebrow: "Membership",
-  headline: "What you get for 8,000 Ft",
-  priceNote: "per month, cancel any time",
-  // Price is CMS-editable; this is the display value.
-  price: "8,000 Ft",
-  includes: [
-    {
-      title: "Unlimited group classes",
-      body: "Every reformer class on the weekly schedule, as often as you want to come.",
-    },
-    {
-      title: "Priority booking",
-      body: "Members book five days before the public calendar opens.",
-    },
-    {
-      title: "The member library",
-      body: "Exclusive training videos and educational content, filmed in the studio.",
-    },
-    {
-      title: "Monthly workshops",
-      body: "One members-only workshop included every month.",
-    },
-    {
-      title: "Private member events",
-      body: "Seasonal gatherings, guest teachers and community sessions.",
-    },
-    {
-      title: "Progress check-ins",
-      body: "A personal conversation with your instructor every quarter.",
-    },
-  ],
-  cta: { label: "Explore Membership", href: "#contact" },
-};
 
 export const membersOnly = {
-  eyebrow: "Members Only",
-  headline: "The studio, wherever you are.",
-  body: "Members receive a private library of training films and educational series, produced in the studio with the same care as our classes.",
+  eyebrow: "Tagoknak",
+  headline: "A stúdió, bárhol is vagy.",
+  body: "Tagjaink zárt videótárat kapnak: a stúdióban forgatott edzésfilmeket és oktatóanyagokat, valamint meghívást a csak tagoknak szóló eseményekre.",
   videos: [
     {
-      title: "Morning Reformer Flow with Lilla",
-      duration: "24 min",
-      image: "https://images.unsplash.com/photo-1754257319751-1c3aa6d210ec?q=80&w=1200&auto=format&fit=crop",
+      title: "Reggeli reformer flow Lillával",
+      duration: "24 perc",
+      image: "/stills/video-candle.jpg",
     },
     {
-      title: "Foundations: Breath and the Powerhouse",
-      duration: "18 min",
-      image: "https://images.unsplash.com/photo-1591258370814-01609b341790?q=80&w=1200&auto=format&fit=crop",
+      title: "Alapok: légzés és a powerhouse",
+      duration: "18 perc",
+      image: "/stills/video-straps.jpg",
     },
     {
-      title: "Postnatal Core, Week by Week",
-      duration: "31 min",
-      image: "https://images.unsplash.com/photo-1593810450967-f9c42742e326?q=80&w=1200&auto=format&fit=crop",
+      title: "Regeneráló gerinc-sor, hétről hétre",
+      duration: "31 perc",
+      image: "/stills/video-floor.jpg",
     },
   ] as MemberVideo[],
-  cta: { label: "Member Sign In", href: "/members" },
+  cta: { label: "Belépés tagoknak", href: "/tagsag" },
 };
-
-export const booking = {
-  headline: "Your place is waiting.",
-  body: "Choose a class, reserve your reformer and arrive ten minutes early. We take care of the rest.",
-  cta: { label: "Book a Class", href: "#schedule" },
-};
-
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "I came for the exercise and stayed for the way this place makes me feel. It is the calmest hour of my week.",
-    name: "Dóra M.",
-    detail: "Member since 2024",
-  },
-  {
-    quote: "Réka corrected my form in ways three years of gym classes never did.",
-    name: "Zsófia K.",
-    detail: "Member since 2025",
-  },
-  {
-    quote: "Trained here through my whole pregnancy. Eszter made me feel safe every single session.",
-    name: "Petra L.",
-    detail: "Member since 2023",
-  },
-];
 
 export const faqs: Faq[] = [
   {
-    question: "I have never done Pilates. Where do I start?",
+    question: "Sosem csináltam még pilatest. Hol kezdjem?",
     answer:
-      "Start with Reformer Foundations. The class moves at a deliberate pace and your instructor will set up the machine with you before you begin.",
+      "Kezdd a Reformer Alapok órával. Az óra nyugodt tempóban halad, és az oktatód veled együtt állítja be a gépet, mielőtt elkezdenétek.",
   },
   {
-    question: "What should I bring?",
+    question: "Mit hozzak magammal?",
     answer:
-      "Comfortable clothes you can move in and grip socks, which are also available at the studio. Water and towels are provided.",
+      "Kényelmes ruhát, amiben jól mozogsz, és csúszásgátló zoknit, amit a stúdióban is tudsz vásárolni. Vizet és törölközőt mi adunk.",
   },
   {
-    question: "How does booking work?",
+    question: "Hogyan működik a foglalás?",
     answer:
-      "Reserve your place online through the schedule. Members can book five days ahead, non-members three days ahead. Cancellation is free up to twelve hours before class.",
+      "Az órákra a Motibro foglalási rendszerében tudsz jelentkezni, a Foglalás gomb egyenesen oda visz. Lemondani az óra előtt 12 óráig ingyenesen lehet.",
   },
   {
-    question: "Can I train during pregnancy?",
+    question: "Edzhetek várandósan?",
     answer:
-      "Yes. Our Prenatal & Postnatal classes are designed for every trimester and led by a certified specialist. Please let us know how far along you are when booking.",
+      "Igen. A Kismama Pilates óráinkat minden trimeszterre terveztük, és képzett specialista vezeti őket. Foglaláskor kérjük, jelezd, hányadik hétben jársz.",
   },
   {
-    question: "Is there a trial class?",
+    question: "Mit jelent a tagság?",
     answer:
-      "Your first Reformer Foundations class is half price. If you join as a member within a week, the class is free.",
+      "A regisztráció ingyenes. A tagságot a stúdió adja kiemelt vendégeinek: a tagok zárt videótárat és csak nekik szóló eseményeket kapnak.",
   },
 ];
 
 export const contact = {
-  headline: "Visit us.",
+  headline: "Gyere el hozzánk.",
   address: ["Király utca 26.", "1061 Budapest"],
   email: "hello@thepilateshub.hu",
   phone: "+36 30 847 1928",
   hours: [
-    { days: "Monday to Friday", time: "07:00 to 20:00" },
-    { days: "Saturday", time: "09:00 to 13:00" },
-    { days: "Sunday", time: "Closed" },
+    { days: "Hétfő - péntek", time: "07:00 - 20:00" },
+    { days: "Szombat", time: "09:00 - 13:00" },
+    { days: "Vasárnap", time: "Zárva" },
   ],
-  image: "https://images.unsplash.com/photo-1761971975962-9cc397e2ba2a?q=80&w=1200&auto=format&fit=crop",
-  imageAlt: "Detail of the studio entrance",
+  image: "/stills/contact-mirror.jpg",
+  imageAlt: "A stúdió boltíves tükre friss virágokkal",
 };
 
 export const footer = {
-  tagline: "A boutique reformer Pilates studio in Budapest.",
-  newsletterNote: "A short monthly letter on movement, classes and studio news.",
-  legal: "© 2026 The Pilates Hub. All rights reserved.",
+  tagline: "Butik reformer pilates stúdió Budapesten.",
+  newsletterNote: "Rövid havi levél mozgásról, órákról és stúdióhírekről.",
+  legal: "© 2026 The Pilates Hub. Minden jog fenntartva.",
 };
 
-export const mantra = ["Breathe", "Strengthen", "Restore", "Return"];
+export const mantra = ["Lélegezz", "Erősödj", "Töltődj", "Térj vissza"];
+
+// A Motibro foglalórendszer beágyazási URL-je; az adminban állítható.
+export const motibro = { url: "" };

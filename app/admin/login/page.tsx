@@ -10,7 +10,7 @@ export default async function LoginPage({
   const { error } = await searchParams;
 
   return (
-    <main className="flex min-h-[100dvh] items-center justify-center bg-sand/60 px-6">
+    <main className="flex min-h-[100dvh] items-center justify-center bg-sand/60 px-6 text-charcoal">
       <div className="w-full max-w-sm border border-charcoal/10 bg-ivory px-10 py-12">
         <p className="font-serif text-3xl font-light leading-tight">The Pilates Hub</p>
         <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-umber">
