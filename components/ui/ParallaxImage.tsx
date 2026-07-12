@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 
-// Slow vertical drift as the image passes through the viewport.
-// The wrapper defines the visible frame; the image is oversized and shifts.
+// Lassú függőleges elmozdulás, ahogy a kép áthalad a nézeten. A scroll-
+// vezérelt transform mobilon akadozhat, ezért csak nagy képernyőn, egérrel
+// (pointer: fine) aktív; máshol statikus kép.
 export function ParallaxImage({
   src,
   alt,
@@ -21,15 +22,27 @@ export function ParallaxImage({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const [enabled, setEnabled] = useState(false);
+
+  useEffect(() => {
+    setEnabled(
+      window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches
+    );
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
   });
   const y = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
+  const active = enabled && !reduce;
 
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
-      <motion.div style={reduce ? undefined : { y }} className="absolute -inset-y-[10%] inset-x-0">
+      <motion.div
+        style={active ? { y } : undefined}
+        className="absolute inset-x-0 -inset-y-[10%]"
+      >
         <Image
           src={src}
           alt={alt}
