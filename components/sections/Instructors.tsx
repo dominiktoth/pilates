@@ -29,7 +29,8 @@ export function Instructors({ instructors }: { instructors: Cms["instructors"] }
       </Reveal>
 
       <div className="mt-14 grid grid-cols-1 gap-14 md:mt-20 md:grid-cols-12 md:gap-8">
-        <div className="order-2 md:order-1 md:col-span-5">
+        {/* Nagy, tapadó portré — csak desktopon; mobilon a harmonikában van */}
+        <div className="hidden md:order-1 md:col-span-5 md:block">
           <div className="arch-halo mx-auto w-[min(80vw,340px)] md:sticky md:top-28 md:w-[88%]">
             <div className="arch-media relative aspect-[4/5.6]">
               <AnimatePresence mode="wait" initial={false}>
@@ -54,7 +55,7 @@ export function Instructors({ instructors }: { instructors: Cms["instructors"] }
           </div>
         </div>
 
-        <div className="order-1 md:order-2 md:col-span-6 md:col-start-7">
+        <div className="md:order-2 md:col-span-6 md:col-start-7">
           <ul className="flex flex-col">
             {instructors.map((p, i) => {
               const isActive = i === active;
@@ -92,7 +93,17 @@ export function Instructors({ instructors }: { instructors: Cms["instructors"] }
                         exit={reduce ? undefined : { height: 0, opacity: 0 }}
                         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                       >
-                        <div className="pb-7 pr-10">
+                        <div className="pb-7 md:pr-10">
+                          {/* Mobilon a portré itt, a bemutatkozás fölött */}
+                          <div className="arch-media relative mb-6 aspect-[4/5] w-full max-w-[300px] md:hidden">
+                            <Image
+                              src={p.image}
+                              alt={`${p.name} portréja`}
+                              fill
+                              className="object-cover"
+                              sizes="80vw"
+                            />
+                          </div>
                           <p className="text-sm text-clay">{p.focus}</p>
                           <p className="mt-3 max-w-[56ch] leading-relaxed text-charcoal/75">
                             {p.bio}
