@@ -6,13 +6,15 @@ import Link from "next/link";
 import { List, X } from "@phosphor-icons/react";
 import { nav } from "@/lib/content";
 
-// Mindig tömör ivory fejléc. A fölötte lévő iOS státuszsávot a theme-color
-// (#FAF7F2) színezi ivory-ra, így a tető egybefüggő ivory.
+// Mindig tömör ivory fejléc, STICKY pozícióval: a fixed elemek iOS Safarin
+// az eszközsáv össze-/kicsukódásakor egy pillanatra leszakadnak (rés látszik
+// fölöttük), a sticky a folyamban marad, ezért nem. A státuszsávot a
+// theme-color (#FAF7F2) színezi.
 export function Header({ bookingUrl }: { bookingUrl?: string }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-charcoal/10 bg-ivory">
+    <header className="sticky top-0 z-50 border-b border-charcoal/10 bg-ivory">
       <div className="mx-auto flex h-[60px] max-w-page items-center justify-between px-6 md:h-[68px] md:px-10">
         <Link href="/" aria-label="The Pilates Hub" className="shrink-0">
           <Image
