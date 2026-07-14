@@ -21,6 +21,8 @@ const config: Config = {
         plaster: "#C9A088",
         // Deeper wall tone for accent text on light surfaces
         clay: "#8F5A44",
+        // A stúdió mályva falszíne (lounge), másodlagos atmoszféra-tint
+        malyva: "#A6767C",
       },
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],

@@ -61,7 +61,7 @@ export default async function EventPage({
           <div className="glow-candle absolute right-[-15%] top-1/4 h-[70%] w-[55%]" />
         </div>
 
-        <div className="mx-auto max-w-page px-6 pb-24 pt-16 md:px-10 md:pb-32 md:pt-24">
+        <div className="mx-auto max-w-page px-6 pb-24 pt-32 md:px-10 md:pb-32 md:pt-40">
           <Link
             href="/#esemenyek"
             className="text-xs uppercase tracking-[0.18em] text-charcoal/60 transition-colors hover:text-clay"

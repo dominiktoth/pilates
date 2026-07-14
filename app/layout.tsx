@@ -17,11 +17,13 @@ const sans = Outfit({
   display: "swap",
 });
 
-// theme-color: iOS Safarin EZ színezi a felső státuszsáv hátterét ivory-ra,
-// így a header fölötti sáv is ivory (nem színtelen / átderengő).
+// Safari 26 (Liquid Glass): a toolbar színét CSS-ből származtatja (a
+// theme-color-t ignorálja; régebbi iOS-nek meghagyjuk). A viewport-fit=cover
+// és az explicit html/body háttér kell a helyes mintavételhez.
 export const viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover" as const,
   themeColor: "#FAF7F2",
 };
 

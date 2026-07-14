@@ -25,7 +25,7 @@ export function Mantra({ mantra }: { mantra: Cms["mantra"] }) {
               <span
                 key={`${copy}-${i}`}
                 className={`whitespace-nowrap pr-24 font-serif text-5xl font-light md:pr-40 md:text-7xl ${
-                  i % 2 === 1 ? "italic text-clay/90" : "text-charcoal"
+                  i % 2 === 1 ? "italic text-malyva" : "text-charcoal"
                 }`}
               >
                 {word}

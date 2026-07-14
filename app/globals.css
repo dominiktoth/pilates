@@ -13,15 +13,19 @@
   color: #26221d;
 }
 
-/* Filmic grain: fixed, non-interactive, GPU-cheap (skill 6.E) */
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Filmszemcse: csak desktopon. Mobil Safari 26 a viewport-szélek közelében
+   lévő fixed elemekből mintavételezi a toolbar színét — egy teljes képernyős
+   fixed zajréteg elrontja a mintavételt (a header helyett a zajt "látja"). */
+@media (min-width: 1024px) {
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 }
 
 /* Warm radial glow fields used as section atmosphere */
@@ -29,6 +33,13 @@
   background: radial-gradient(
     ellipse 60% 50% at 50% 50%,
     rgba(201, 160, 136, 0.22),
+    transparent 70%
+  );
+}
+.glow-malyva {
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 50%,
+    rgba(166, 118, 124, 0.16),
     transparent 70%
   );
 }

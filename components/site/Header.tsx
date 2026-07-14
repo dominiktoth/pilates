@@ -6,15 +6,15 @@ import Link from "next/link";
 import { List, X } from "@phosphor-icons/react";
 import { nav } from "@/lib/content";
 
-// Mindig tömör ivory fejléc, STICKY pozícióval: a fixed elemek iOS Safarin
-// az eszközsáv össze-/kicsukódásakor egy pillanatra leszakadnak (rés látszik
-// fölöttük), a sticky a folyamban marad, ezért nem. A státuszsávot a
-// theme-color (#FAF7F2) színezi.
+// Mindig tömör ivory fejléc, FIXED pozícióval — a Safari 26 a felső él
+// közelében lévő fixed elem background-color-jából származtatja a toolbar
+// színét (a core projekt fekete headere is így működik). A háttér ezért
+// magán a fixed elemen van.
 export function Header({ bookingUrl }: { bookingUrl?: string }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-charcoal/10 bg-ivory">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-charcoal/10 bg-ivory">
       <div className="mx-auto flex h-[60px] max-w-page items-center justify-between px-6 md:h-[68px] md:px-10">
         <Link href="/" aria-label="The Pilates Hub" className="shrink-0">
           <Image
@@ -64,12 +64,10 @@ export function Header({ bookingUrl }: { bookingUrl?: string }) {
         </button>
       </div>
 
-      {/* Mobil menü: a fejléc alatt kezdődő, teljes képernyős tömör panel */}
-      <div
-        className={`fixed inset-x-0 bottom-0 top-[60px] bg-ivory transition-opacity duration-300 lg:hidden ${
-          open ? "opacity-100" : "pointer-events-none opacity-0"
-        }`}
-      >
+      {/* Mobil menü: csak nyitva renderelődik — a rejtett (opacity-0) fixed
+          réteget a Safari 26 beszámítaná a toolbar-színezésbe. */}
+      {open && (
+      <div className="fixed inset-x-0 bottom-0 top-[60px] bg-ivory lg:hidden">
         <div
           aria-hidden="true"
           className="glow-plaster pointer-events-none absolute inset-x-0 top-0 h-[50vh]"
@@ -103,6 +101,7 @@ export function Header({ bookingUrl }: { bookingUrl?: string }) {
           </a>
         </nav>
       </div>
+      )}
     </header>
   );
 }

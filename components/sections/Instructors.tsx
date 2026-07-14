@@ -18,7 +18,7 @@ export function Instructors({ instructors }: { instructors: Cms["instructors"] }
   return (
     <section id="oktatok" className="relative isolate overflow-hidden py-28 md:py-40">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="glow-plaster absolute bottom-0 left-[-10%] h-[70%] w-[55%] opacity-60" />
+        <div className="glow-malyva absolute bottom-0 left-[-10%] h-[70%] w-[55%]" />
       </div>
 
       <div className="mx-auto max-w-page px-6 md:px-10">

@@ -6,7 +6,7 @@ import { HeroIntro } from "@/components/sections/HeroIntro";
 // with the copy rising from the scrim at the foot of the frame.
 export function Hero({ hero, bookingUrl }: { hero: Cms["hero"]; bookingUrl?: string }) {
   return (
-    <section className="relative flex min-h-[calc(100vh-60px)] items-end overflow-hidden md:min-h-[calc(100vh-68px)]">
+    <section className="relative flex min-h-screen items-end overflow-hidden">
       <div className="absolute inset-0">
         <LoopVideo
           src={hero.videoSrc}

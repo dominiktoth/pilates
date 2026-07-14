@@ -37,7 +37,7 @@ export default async function MembersPage() {
             <div className="absolute inset-0 bg-night/80" />
             <div className="absolute inset-0 bg-gradient-to-b from-night/60 via-transparent to-night" />
           </div>
-          <div className="mx-auto flex min-h-[46dvh] max-w-page flex-col justify-end px-6 pb-14 pt-16 md:px-10 md:pb-16">
+          <div className="mx-auto flex min-h-[46dvh] max-w-page flex-col justify-end px-6 pb-14 pt-32 md:px-10 md:pb-16">
             <p className="text-xs uppercase tracking-[0.2em] text-plaster">Tagság</p>
             <h1 className="mt-4 max-w-2xl font-serif text-5xl font-light leading-[1.02] md:text-7xl">
               {/* Magyar névsorrend: a keresztnév az utolsó szó */}
